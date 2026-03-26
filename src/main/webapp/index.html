@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookHaven Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#f5f7fa,#e4ecf7);
+  color:#333;
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  background:#1e293b;
+  color:white;
+}
+
+nav h1{
+  font-family:'Playfair Display', serif;
+}
+
+.search-box input{
+  padding:8px 15px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+}
+
+/* HERO */
+.hero{
+  padding:80px 8%;
+  text-align:center;
+}
+
+.hero h2{
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+/* BOOK GRID */
+.books{
+  padding:50px 8%;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:15px;
+}
+
+.card-content h3{
+  font-size:18px;
+}
+
+.card-content p{
+  font-size:14px;
+  color:#666;
+}
+
+.card-content button{
+  margin-top:10px;
+  padding:6px 15px;
+  border:none;
+  border-radius:20px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+}
+
+/* FAVORITE */
+.like{
+  cursor:pointer;
+  float:right;
+  font-size:18px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  width:90%;
+  max-width:500px;
+  text-align:center;
+}
+
+.modal img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:20px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  background:#1e293b;
+  color:white;
+  margin-top:50px;
+}
+
+@media(max-width:768px){
+  .hero h2{font-size:28px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>📚 BookHaven</h1>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search books...">
+  </div>
+</nav>
+
+<section class="hero">
+  <h2>Discover Your Next Favorite Book</h2>
+  <p>Explore our curated collection of timeless classics and modern masterpieces.</p>
+</section>
+
+<section class="books">
+  <div class="grid" id="bookGrid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544937950-fa07a98d237f?w=500&q=80" alt="">
+      <div class="card-content">
+        <span class="like" onclick="toggleLike(this)">♡</span>
+        <h3>The Great Adventure</h3>
+        <p>Fiction | 320 pages</p>
+        <button onclick="openModal(this)">View</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=500&q=80" alt="">
+      <div class="card-content">
+        <span class="like" onclick="toggleLike(this)">♡</span>
+        <h3>Modern Web Design</h3>
+        <p>Technology | 250 pages</p>
+        <button onclick="openModal(this)">View</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80" alt="">
+      <div class="card-content">
+        <span class="like" onclick="toggleLike(this)">♡</span>
+        <h3>Mind & Motivation</h3>
+        <p>Self Help | 200 pages</p>
+        <button onclick="openModal(this)">View</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✖</span>
+    <img id="modal-img" src="">
+    <h3 id="modal-title"></h3>
+    <p>An engaging book filled with knowledge and inspiration for readers of all ages.</p>
+  </div>
+</div>
+
+<footer>
+  © 2026 BookHaven Library | All Rights Reserved
+</footer>
+
+<script>
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("keyup", function(){
+  let filter = searchInput.value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(card=>{
+    let title = card.querySelector("h3").innerText.toLowerCase();
+    card.style.display = title.includes(filter) ? "block" : "none";
+  });
+});
+
+function toggleLike(el){
+  el.innerText = el.innerText === "♡" ? "❤️" : "♡";
+}
+
+function openModal(btn){
+  let card = btn.closest(".card");
+  let img = card.querySelector("img").src;
+  let title = card.querySelector("h3").innerText;
+  document.getElementById("modal-img").src = img;
+  document.getElementById("modal-title").innerText = title;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
